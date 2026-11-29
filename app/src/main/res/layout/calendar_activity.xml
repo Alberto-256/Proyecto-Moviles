@@ -2,68 +2,347 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_badge">
+    android:background="#F7F9FA"
+    tools:context=".MainActivity">
 
+    <!-- ENCABEZADO DEL MES -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:id="@+id/headerMes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvMesActual"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/month"
+            android:textColor="#2C353D"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnMesAnterior"
+            android:layout_width="50dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_next_month"
+            android:src="@android:drawable/ic_media_previous"
+            app:tint="#5E6A75" />
+
+        <ImageButton
+            android:id="@+id/btnMesSiguiente"
+            android:layout_width="50dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="10dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_next_month"
+            android:src="@android:drawable/ic_media_next"
+            app:tint="#5E6A75" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHoy"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/calendar_today"
+            android:textAllCaps="false"
+            android:textColor="#2C353D"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:backgroundTint="#FFFFFF"
+            app:cornerRadius="19dp"
+            app:strokeColor="#E2E8F0"
+            app:strokeWidth="1dp" />
+    </LinearLayout>
+
+    <!-- DÍAS DE LA SEMANA (D L M M J V S) -->
+    <LinearLayout
+        android:id="@+id/rowDiasSemana"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerMes">
+
+        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_sun" android:textColor="#7D8892" android:textStyle="bold" />
+        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_mon" android:textColor="#7D8892" android:textStyle="bold" />
+        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_tue" android:textColor="#7D8892" android:textStyle="bold" />
+        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_wed" android:textColor="#7D8892" android:textStyle="bold" />
+        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_thu" android:textColor="#7D8892" android:textStyle="bold" />
+        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_fri" android:textColor="#7D8892" android:textStyle="bold" />
+        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_sat" android:textColor="#7D8892" android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- CUADRÍCULA DEL CALENDARIO -->
+
+    <!-- PANTALLA / CAPA GRIS OSCURA (se muestra al abrir el menú del botón +) -->
+
+    <View
+        android:id="@+id/overlayOscuro"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:alpha="0.58"
+        android:background="#2C353D"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="gone" />
+
+    <!-- MENSAJES / OPCIONES FLOTANTES AL PULSAR "+" ("Nueva nota" / "Nuevo recordatorio") -->
+    <LinearLayout
+        android:id="@+id/menuAccionesFab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="14dp"
+        android:gravity="end"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/fabAgregar"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="gone">
+
+        <!-- Tarjeta: Nueva nota -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardNuevaNota"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_input_border"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="12dp">
+
+                <View
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="#DCEEF7" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fab_new_note"
+                    android:textColor="#2C353D"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tarjeta: Nuevo recordatorio -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardNuevoRecordatorio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input_border"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="5dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="12dp">
+
+                <View
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="#DCEEF7" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fab_new_reminder"
+                    android:textColor="#2C353D"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- BOTÓN AZUL FIJO "+" (cambia a "x" cuando está abierto) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAgregar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="18dp"
+        android:contentDescription="@string/action_add"
+        android:src="@android:drawable/ic_input_add"
+        app:backgroundTint="#1176A8"
+        app:elevation="6dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:tint="#FFFFFF" />
+
+    <!-- PANEL SUPERIOR / INFERIOR DEL DÍA SELECCIONADO (ej. "Miércoles 25 de noviembre" / "Martes 24 de noviembre") -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/panelDetalleDia"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_input_border"
+        android:visibility="gone"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="10dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="0"
-            android:orientation="horizontal"
-            android:padding="10dp">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <TextView
-                android:id="@+id/textView9"
-                style="@style/TextAppearance.App.Caption"
+            <!-- Cabecera del día + botón cerrar "x" -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Noviembre"
-                android:textAlignment="center" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/textView11"
-                style="@style/TextAppearance.App.Caption"
+                <TextView
+                    android:id="@+id/tvFechaSeleccionada"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/section_date"
+                    android:textColor="#2C353D"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/btnCerrarDetalleDia"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Cerrar detalle"
+                    android:src="@android:drawable/ic_menu_close_clear_cancel"
+                    app:tint="#5E6A75" />
+            </LinearLayout>
+
+            <!-- Sección Recordatorios -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="<"
-                android:textAlignment="center" />
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/textView12"
-                style="@style/TextAppearance.App.Caption"
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/section_reminders"
+                    android:textColor="#7D8892"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAgregarRecordatorioDia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_add"
+                    android:textColor="#1176A8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRecordatoriosDia"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text=">"
-                android:textAlignment="center" />
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false" />
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="12dp"
+                android:background="#EDF2F7" />
+
+            <!-- Sección Notas -->
             <TextView
-                android:id="@+id/textView7"
-                style="@style/TextAppearance.App.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Hoy"
-                android:textAlignment="center" />
+                android:text="@string/action_add_note_short"
+                android:textColor="#7D8892"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNotasDia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="#5E6A75"
+                android:textSize="13sp"
+                tools:text="Ideas para el proyecto · Sin rutina" />
+
+            <TextView
+                android:id="@+id/tvAgregarNotaDia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/action_add_note"
+                android:textColor="#1176A8"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
-        <CalendarView
-            android:id="@+id/calendarView5"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="0"
-            tools:layout_editor_absoluteX="1dp"
-            tools:layout_editor_absoluteY="1dp" />
-    </LinearLayout>
+    <!-- CONTENEDOR DEL NAVBAR INFERIOR MODULAR -->
+    <FrameLayout
+        android:id="@+id/bottomNavContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
-    <include layout="@layout/bottomnavbar" />
+        <include layout="@layout/bottomnavbar" />
+    </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

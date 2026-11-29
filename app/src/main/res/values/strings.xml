@@ -39,6 +39,7 @@
     <string name="fab_new_reminder">Nuevo recordatorio</string>
     <string name="section_reminders">Recordatorios</string>
     <string name="section_notes">Notas</string>
+    <string name="month">Noviembre</string>
     <string name="weekday_sun">D</string>
     <string name="weekday_mon">L</string>
     <string name="weekday_tue">M</string>
@@ -46,6 +47,8 @@
     <string name="weekday_thu">J</string>
     <string name="weekday_fri">V</string>
     <string name="weekday_sat">S</string>
+    <string name="section_date">Miércoles 25 de noviembre</string>
+
 
     <!-- Formularios -->
     <string name="field_title">Título</string>
