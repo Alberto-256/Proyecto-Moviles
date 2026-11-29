@@ -104,6 +104,16 @@
     <string name="register_title">Crear cuenta</string>
     <string name="register_action">Crear cuenta</string>
     <string name="register_have_account">¿Ya tienes cuenta? Iniciar sesión</string>
+    <string name="login_error_general">Correo o contraseña incorrectos.</string>
+    <string name="error_email_empty">Escribe tu correo.</string>
+    <string name="error_email_invalid">Formato de correo no válido.</string>
+    <string name="error_password_empty">Escribe tu contraseña.</string>
+
+    <!-- Registro -->
+    <string name="error_name_empty">Escribe tu nombre.</string>
+    <string name="error_password_short">Mínimo 8 caracteres, con letras y números.</string>
+    <string name="register_error_general">No se pudo crear la cuenta. Intenta de nuevo.</string>
+    <string name="error_email_taken">Este correo ya está registrado.</string>
 
     <!-- Más -->
     <string name="type_comment">Comentario</string>

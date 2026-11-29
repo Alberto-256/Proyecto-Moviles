@@ -2,88 +2,136 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFAFA"
-    android:padding="24dp"
-    tools:context=".MainActivity">
+    android:background="@color/background"
+    tools:context=".LoginActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center_vertical"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="24dp">
 
         <TextView
             android:id="@+id/tvTitulo"
             style="@style/TextAppearance.App.Headline"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_button_primary"
-            android:text="@string/field_title" />
+            android:text="@string/login_title" />
 
         <TextView
             android:id="@+id/tvSubtitulo"
-            style="@style/TextAppearance.App.Headline"
+            style="@style/TextAppearance.App.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_button_primary"
-            android:text="@string/field_title" />
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="48dp"
+            android:text="@string/login_subtitle"
+            android:textColor="@color/text_secondary" />
 
         <EditText
             android:id="@+id/etCorreo"
-            style="@style/TextAppearance.App.Headline"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_button_primary"
+            android:background="@drawable/bg_field"
             android:ems="10"
+            android:hint="@string/field_email"
             android:inputType="textEmailAddress"
-            android:text="@string/field_title" />
+            android:maxLines="1"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:textAppearance="@style/TextAppearance.App.Body" />
 
         <TextView
             android:id="@+id/tvmsgERRCorreo"
-            style="@style/TextAppearance.App.Headline"
+            style="@style/TextAppearance.App.Caption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_button_primary"
-            android:text="@string/field_title" />
+            android:layout_marginTop="4dp"
+            android:text="@string/error_email_invalid"
+            android:textColor="@color/danger"
+            android:visibility="invisible"
+            tools:visibility="visible" />
 
         <EditText
             android:id="@+id/etPassword"
-            style="@style/TextAppearance.App.Headline"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_button_primary"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_field"
             android:ems="10"
+            android:hint="@string/field_password"
             android:inputType="textPassword"
-            android:text="@string/field_title" />
+            android:maxLines="1"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:textAppearance="@style/TextAppearance.App.Body" />
 
         <TextView
             android:id="@+id/tvmsgERRPassword"
-            style="@style/TextAppearance.App.Headline"
+            style="@style/TextAppearance.App.Caption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_button_primary"
-            android:text="@string/field_title" />
+            android:layout_marginTop="4dp"
+            android:text="@string/error_password_empty"
+            android:textColor="@color/danger"
+            android:visibility="invisible"
+            tools:visibility="visible" />
 
+        <!-- No aparece en el diseño del login; sigue aquí por si el código lo usa -->
         <EditText
             android:id="@+id/etPasswordConfirm"
-            style="@style/TextAppearance.App.Headline"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_button_primary"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_field"
             android:ems="10"
             android:inputType="textPassword"
-            android:text="@string/field_title" />
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:textAppearance="@style/TextAppearance.App.Body"
+            android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/tvMensaje"
-            style="@style/TextAppearance.App.Headline"
+        <!-- Espacio fijo para el banner de error: siempre ocupa 40dp -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp">
+
+            <TextView
+                android:id="@+id/tvMensaje"
+                style="@style/TextAppearance.App.Body"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:layout_gravity="center_vertical"
+                android:background="@drawable/bg_error_container"
+                android:gravity="center"
+                android:text="@string/login_error_general"
+                android:textColor="@color/danger"
+                android:textStyle="bold"
+                android:visibility="invisible"
+                tools:visibility="visible" />
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/btnEntrar"
+            style="@style/Widget.App.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_button_primary"
-            android:text="@string/field_title" />
+            android:layout_marginTop="8dp"
+            android:onClick="entrar"
+            android:text="@string/login_action" />
+
+        <Button
+            android:id="@+id/btnCrearCuenta"
+            style="@style/Widget.App.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:onClick="irRegistro"
+            android:text="@string/login_no_account" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
