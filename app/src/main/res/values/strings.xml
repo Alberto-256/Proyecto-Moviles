@@ -101,9 +101,11 @@
     <string name="login_subtitle">Entra para ver tu agenda y tus rutinas.</string>
     <string name="login_action">Entrar</string>
     <string name="login_no_account">¿No tienes cuenta? Crear cuenta</string>
+    <string name="register_name">Nombre</string>
     <string name="register_title">Crear cuenta</string>
     <string name="register_action">Crear cuenta</string>
     <string name="register_have_account">¿Ya tienes cuenta? Iniciar sesión</string>
+    <string name="login_email_err">Correo o contraseña incorrectos.</string>
 
     <!-- Más -->
     <string name="type_comment">Comentario</string>
