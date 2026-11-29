@@ -20,7 +20,7 @@
 
             <TextView
                 android:id="@+id/textView9"
-                style="@style/TextAppearance.RutinApp.Caption"
+                style="@style/TextAppearance.App.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -29,7 +29,7 @@
 
             <TextView
                 android:id="@+id/textView11"
-                style="@style/TextAppearance.RutinApp.Caption"
+                style="@style/TextAppearance.App.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -38,7 +38,7 @@
 
             <TextView
                 android:id="@+id/textView12"
-                style="@style/TextAppearance.RutinApp.Caption"
+                style="@style/TextAppearance.App.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -47,7 +47,7 @@
 
             <TextView
                 android:id="@+id/textView7"
-                style="@style/TextAppearance.RutinApp.Caption"
+                style="@style/TextAppearance.App.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

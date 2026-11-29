@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RutinApp</string>
+    <string name="app_name">App</string>
     <string name="logo_letter">R</string>
     <string name="splash_tagline">Tu agenda, tus rutinas</string>
 
@@ -109,7 +109,7 @@
     <string name="type_comment">Comentario</string>
     <string name="type_report">Reporte</string>
     <string name="contact_hint">Se abrirá tu app de correo con los datos prellenados.</string>
-    <string name="rate_question">¿Qué te parece RutinApp?</string>
+    <string name="rate_question">¿Qué te parece App?</string>
     <string name="rate_comment_hint">Cuéntanos qué mejorarías</string>
     <string name="rate_action">Enviar calificación</string>
 </resources>
