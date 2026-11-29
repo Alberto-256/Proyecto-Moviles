@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_badge">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="0"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/textView9"
+                style="@style/TextAppearance.RutinApp.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Noviembre"
+                android:textAlignment="center" />
+
+            <TextView
+                android:id="@+id/textView11"
+                style="@style/TextAppearance.RutinApp.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="<"
+                android:textAlignment="center" />
+
+            <TextView
+                android:id="@+id/textView12"
+                style="@style/TextAppearance.RutinApp.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text=">"
+                android:textAlignment="center" />
+
+            <TextView
+                android:id="@+id/textView7"
+                style="@style/TextAppearance.RutinApp.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Hoy"
+                android:textAlignment="center" />
+        </LinearLayout>
+
+        <CalendarView
+            android:id="@+id/calendarView5"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="0"
+            tools:layout_editor_absoluteX="1dp"
+            tools:layout_editor_absoluteY="1dp" />
+    </LinearLayout>
+
+    <include layout="@layout/bottomnavbar" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
