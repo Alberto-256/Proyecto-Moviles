@@ -7,7 +7,7 @@
     android:background="#F7F9FA"
     tools:context=".CalendarFragment">
 
-    <!-- ENCABEZADO DEL MES -->
+
     <LinearLayout
         android:id="@+id/headerMes"
         android:layout_width="0dp"
@@ -70,92 +70,6 @@
             app:strokeWidth="1dp" />
     </LinearLayout>
 
-
-    <LinearLayout
-        android:id="@+id/rowDiasSemana"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-        android:paddingTop="015dp"
-        android:paddingBottom="10dp"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/headerMes"
-        tools:visibility="gone">
-
-        <TextView
-            style="@style/TextAppearance.AppCompat.Caption"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/weekday_sun"
-            android:textColor="#7D8892"
-            android:textStyle="bold" />
-
-        <TextView
-            style="@style/TextAppearance.AppCompat.Caption"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/weekday_mon"
-            android:textColor="#7D8892"
-            android:textStyle="bold" />
-
-        <TextView
-            style="@style/TextAppearance.AppCompat.Caption"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/weekday_tue"
-            android:textColor="#7D8892"
-            android:textStyle="bold" />
-
-        <TextView
-            style="@style/TextAppearance.AppCompat.Caption"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/weekday_wed"
-            android:textColor="#7D8892"
-            android:textStyle="bold" />
-
-        <TextView
-            style="@style/TextAppearance.AppCompat.Caption"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/weekday_thu"
-            android:textColor="#7D8892"
-            android:textStyle="bold" />
-
-        <TextView
-            style="@style/TextAppearance.AppCompat.Caption"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/weekday_fri"
-            android:textColor="#7D8892"
-            android:textStyle="bold" />
-
-        <TextView
-            style="@style/TextAppearance.AppCompat.Caption"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/weekday_sat"
-            android:textColor="#7D8892"
-            android:textStyle="bold" />
-    </LinearLayout>
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvDiasCalendario"
         android:layout_width="0dp"
@@ -168,7 +82,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/rowDiasSemana"
         app:spanCount="7"
         tools:listitem="@layout/item_dia_calendario"
         tools:visibility="gone" />
@@ -178,18 +91,20 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="#F7F9FA"
-        android:dateTextAppearance="@style/TextAppearance.AppCompat.Body1"
+        android:dateTextAppearance="@style/TextAppearance.AppCompat.Medium"
         android:firstDayOfWeek="1"
         android:focusedMonthDateColor="#2C353D"
         android:selectedWeekBackgroundColor="@android:color/transparent"
         android:showWeekNumber="false"
         android:unfocusedMonthDateColor="#B0B8C1"
+        android:visibility="visible"
         android:weekDayTextAppearance="@style/TextAppearance.AppCompat.Caption"
         android:weekSeparatorLineColor="#EDF2F7"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/headerMes" />
+        app:layout_constraintTop_toBottomOf="@id/headerMes"
+        tools:visibility="visible" />
 
     <View
         android:id="@+id/overlayOscuro"
@@ -206,7 +121,6 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:visibility="gone" />
 
-
     <LinearLayout
         android:id="@+id/menuAccionesFab"
         android:layout_width="wrap_content"
@@ -220,7 +134,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:visibility="gone">
 
-        <!-- Tarjeta Nueva nota -->
+
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardNuevaNota"
             android:layout_width="match_parent"
@@ -257,7 +171,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Tarjeta Nuevo recordatorio -->
+
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardNuevoRecordatorio"
             android:layout_width="wrap_content"
@@ -294,7 +208,6 @@
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
-    <!-- BOTÓN AZUL FIJO +  -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAgregar"
         android:layout_width="wrap_content"
@@ -305,15 +218,17 @@
         android:src="@android:drawable/ic_input_add"
         app:backgroundTint="#1176A8"
         app:elevation="6dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:tint="#FFFFFF" />
 
-    <!-- "Miércoles 25 de noviembre" / "Martes 24 de noviembre" -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/panelDetalleDia"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="32dp"
         android:background="@drawable/bg_input_border"
         android:visibility="gone"
         app:cardBackgroundColor="#FFFFFF"
@@ -322,6 +237,8 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.5"
         tools:visibility="gone">
 
         <LinearLayout
@@ -330,7 +247,7 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Cabecera del día + botón cerrar "x" -->
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -357,7 +274,7 @@
                     app:tint="#5E6A75" />
             </LinearLayout>
 
-            <!-- Sección Recordatorios -->
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -378,6 +295,8 @@
                     android:id="@+id/tvAgregarRecordatorioDia"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:text="@string/action_add"
                     android:textColor="#1176A8"
                     android:textSize="12sp"
@@ -389,7 +308,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:nestedScrollingEnabled="false" />
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/item_recordatorio_dia" />
 
             <View
                 android:layout_width="match_parent"
@@ -397,7 +317,7 @@
                 android:layout_marginVertical="12dp"
                 android:background="#EDF2F7" />
 
-            <!-- Sección Notas -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -420,6 +340,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
+                android:clickable="true"
+                android:focusable="true"
                 android:text="@string/action_add_note"
                 android:textColor="#1176A8"
                 android:textSize="13sp"
@@ -427,6 +349,19 @@
                 android:visibility="visible"
                 tools:visibility="visible" />
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
+    <FrameLayout
+        android:id="@+id/bottomNavContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="visible">
+
+        <include layout="@layout/bottomnavbar" />
+    </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="10dp">
+
+        <TextView
+            android:id="@+id/tvHoraRecordatorio"
+            android:layout_width="46dp"
+            android:layout_height="wrap_content"
+            android:textColor="#8A949E"
+            android:textSize="12sp"
+            tools:text="10:00" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTituloRecordatorio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#2C353D"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="Clase de Cálculo" />
+
+            <TextView
+                android:id="@+id/tvSubtituloRecordatorio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#8A949E"
+                android:textSize="12sp"
+                tools:text="Estudio" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/btnCheckRecordatorio"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_weight="0"
+            android:background="@drawable/bg_input_border"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingRight="0dp">
+
+            <ImageView
+                android:id="@+id/ivCheckRecordatorio"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Marcar recordatorio"
+                android:padding="4dp"
+                android:scaleType="centerInside" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <View
+        android:id="@+id/divisorRecordatorio"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#EDF2F7" />
+
+</LinearLayout>
