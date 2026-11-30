@@ -71,7 +71,7 @@ class LoginActivity : AppCompatActivity() {
         view.isEnabled=false
         auth?.signInWithEmailAndPassword(correo, password)
             ?.addOnSuccessListener {
-                startActivity(Intent(this, CalendarActivity::class.java))
+                startActivity(Intent(this, HomeActivity::class.java))
                 finish()
             }
             ?.addOnFailureListener {

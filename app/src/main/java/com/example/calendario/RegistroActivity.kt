@@ -111,7 +111,7 @@ class RegistroActivity : AppCompatActivity() {
                     .document(usuario.uid)
                     .set(perfil)
                     .addOnCompleteListener {
-                        startActivity(Intent(this, CalendarActivity::class.java))
+                        startActivity(Intent(this, HomeActivity::class.java))
                         finishAffinity()
                     }
             }

@@ -33,9 +33,8 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".CalendarActivity"
+            android:name=".HomeActivity"
             android:exported="false" />
-
 
     </application>
 

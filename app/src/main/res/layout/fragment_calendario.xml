@@ -2,13 +2,12 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F7F9FA"
-    tools:context=".MainActivity">
+    tools:context=".CalendarFragment">
 
-
+    <!-- ENCABEZADO DEL MES -->
     <LinearLayout
         android:id="@+id/headerMes"
         android:layout_width="0dp"
@@ -166,7 +165,7 @@
         android:paddingBottom="90dp"
         android:visibility="gone"
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/rowDiasSemana"
@@ -187,7 +186,7 @@
         android:unfocusedMonthDateColor="#B0B8C1"
         android:weekDayTextAppearance="@style/TextAppearance.AppCompat.Caption"
         android:weekSeparatorLineColor="#EDF2F7"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerMes" />
@@ -201,7 +200,7 @@
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -221,7 +220,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:visibility="gone">
 
-
+        <!-- Tarjeta Nueva nota -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardNuevaNota"
             android:layout_width="match_parent"
@@ -258,7 +257,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-
+        <!-- Tarjeta Nuevo recordatorio -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardNuevoRecordatorio"
             android:layout_width="wrap_content"
@@ -295,7 +294,7 @@
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
-
+    <!-- BOTÓN AZUL FIJO +  -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAgregar"
         android:layout_width="wrap_content"
@@ -306,11 +305,11 @@
         android:src="@android:drawable/ic_input_add"
         app:backgroundTint="#1176A8"
         app:elevation="6dp"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:tint="#FFFFFF" />
 
-
+    <!-- "Miércoles 25 de noviembre" / "Martes 24 de noviembre" -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/panelDetalleDia"
         android:layout_width="0dp"
@@ -320,7 +319,7 @@
         app:cardBackgroundColor="#FFFFFF"
         app:cardCornerRadius="24dp"
         app:cardElevation="10dp"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         tools:visibility="gone">
@@ -331,7 +330,7 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-
+            <!-- Cabecera del día + botón cerrar "x" -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -358,7 +357,7 @@
                     app:tint="#5E6A75" />
             </LinearLayout>
 
-
+            <!-- Sección Recordatorios -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -398,7 +397,7 @@
                 android:layout_marginVertical="12dp"
                 android:background="#EDF2F7" />
 
-
+            <!-- Sección Notas -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -428,17 +427,5 @@
                 android:visibility="gone" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-
-
-    <FrameLayout
-        android:id="@+id/bottomNavContainer"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <include layout="@layout/bottomnavbar" />
-    </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -27,7 +27,7 @@ class MainActivity : AppCompatActivity() {
                 return@postDelayed
 
             val destino = if (FirebaseAuth.getInstance().currentUser != null) {
-                CalendarActivity::class.java
+                HomeActivity::class.java
             } else {
                 LoginActivity::class.java
             }
