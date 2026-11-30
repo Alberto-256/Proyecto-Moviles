@@ -9,6 +9,14 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 
 class HomeActivity : AppCompatActivity() {
+
+    private lateinit var navCalendario: View
+    private lateinit var navRutinas: View
+    private lateinit var navNotas: View
+    private lateinit var navMas: View
+
+    private var destinoActual: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -20,65 +28,55 @@ class HomeActivity : AppCompatActivity() {
             insets
         }
 
-        findViewById<View>(R.id.navCalendario).setOnClickListener {
+        navCalendario = findViewById(R.id.navCalendario)
+        navRutinas = findViewById(R.id.navRutinas)
+        navNotas = findViewById(R.id.navNotas)
+        navMas = findViewById(R.id.navMas)
+
+        navCalendario.setOnClickListener { mostrar("calendario") }
+        navRutinas.setOnClickListener { mostrar("rutinas") }
+        navNotas.setOnClickListener { mostrar("notas") }
+        navMas.setOnClickListener { mostrar("mas") }
+
+        if (savedInstanceState == null) {
             mostrar("calendario")
         }
-
-        findViewById<View>(R.id.navRutinas).setOnClickListener {
-            mostrar("rutinas")
-        }
-
-        findViewById<View>(R.id.navNotas).setOnClickListener {
-            mostrar("notas")
-        }
-
-        findViewById<View>(R.id.navMas).setOnClickListener {
-            mostrar("mas")
-        }
-
-        if (savedInstanceState == null)
-            mostrar("calendario")
     }
 
     private fun mostrar(destino: String) {
-        val navCalendario = findViewById<View>(R.id.navCalendario)
-        val navRutinas = findViewById<View>(R.id.navRutinas)
-        val navNotas = findViewById<View>(R.id.navNotas)
-        val navMas = findViewById<View>(R.id.navMas)
-
-        navCalendario.alpha = 0.5f
-        navRutinas.alpha = 0.5f
-        navNotas.alpha = 0.5f
-        navMas.alpha = 0.5f
-
-        val fragment: Fragment
-        val botonActivo: View
-
-        when (destino) {
-            "rutinas" -> {
-                fragment = RutinasFragment()
-                botonActivo = navRutinas
-            }
-
-            "notas" -> {
-                fragment = NotasFragment()
-                botonActivo = navNotas
-            }
-
-            "mas" -> {
-                fragment = MasFragment()
-                botonActivo = navMas
-            }
-
-            else -> {
-                fragment = CalendarFragment()
-                botonActivo = navCalendario
-            }
+        if (destino == destinoActual && supportFragmentManager.findFragmentById(R.id.fragmentContainer) != null) {
+            actualizarAlpha(destino)
+            return
         }
 
-        botonActivo.alpha = 1f
+        destinoActual = destino
+        actualizarAlpha(destino)
+
+        val fragment: Fragment = when (destino) {
+            "rutinas" -> RutinasFragment()
+            "notas" -> NotasFragment()
+            "mas" -> MasFragment()
+            else -> CalendarFragment()
+        }
 
         supportFragmentManager.beginTransaction()
-            .replace(R.id.fragmentContainer, fragment).commit()
+            .replace(R.id.fragmentContainer, fragment)
+            .commit()
+    }
+
+    private fun actualizarAlpha(destino: String) {
+        val botones = listOf(
+            "calendario" to navCalendario,
+            "rutinas" to navRutinas,
+            "notas" to navNotas,
+            "mas" to navMas
+        )
+
+        botones.forEach { (clave, vista) ->
+            val activo = clave == destino
+            vista.alpha = if (activo) 1f else 0.5f
+            vista.isSelected = activo
+            vista.invalidate()
+        }
     }
 }
