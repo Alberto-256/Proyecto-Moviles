@@ -75,7 +75,9 @@
 
     <!-- Notas- filtro -->
     <string name="notes_search">Buscar notas</string>
+    <string name="active_filter">Estudio</string>
     <string name="filter_title">Filtrar notas</string>
+    <string name="filter_short">Filtrar</string>
     <string name="filter_sort_by">Ordenar por</string>
     <string name="sort_last_edit">Última edición</string>
     <string name="sort_date_desc">Fecha de la nota · recientes primero</string>

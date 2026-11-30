@@ -15,7 +15,7 @@
         android:paddingHorizontal="20dp"
         android:paddingTop="18dp"
         android:paddingBottom="12dp"
-        android:text="Notas"
+        android:text="@string/nav_notes"
         android:textColor="#2C353D"
         android:textSize="26sp"
         android:textStyle="bold"
@@ -52,7 +52,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@android:color/transparent"
-                android:hint="Buscar notas"
+                android:hint="@string/notes_search"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"
@@ -70,7 +70,7 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:paddingHorizontal="16dp"
-            android:text="Filtrar"
+            android:text="@string/filter_short"
             android:textAllCaps="false"
             android:textColor="#1176A8"
             android:textSize="13sp"
@@ -117,21 +117,22 @@
                 android:id="@+id/tvTextoFiltroActivo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Estudio"
+                android:text="@string/active_filter"
                 android:textColor="#1176A8"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <TextView
+            <ImageView
                 android:id="@+id/tvQuitarFiltroActivo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:layout_marginStart="6dp"
                 android:paddingHorizontal="2dp"
-                android:text="×"
+                android:src=""
                 android:textColor="#1176A8"
                 android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                app:srcCompat="@android:drawable/ic_menu_close_clear_cancel" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -176,19 +177,19 @@
         android:clickable="true"
         android:elevation="7dp"
         android:focusable="true"
-        android:visibility="gone"
+        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="gone" />
+        tools:visibility="visible" />
 
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/panelFiltroNotas"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:visibility="gone"
+        android:visibility="visible"
         app:cardBackgroundColor="#FFFFFF"
         app:cardCornerRadius="24dp"
         app:cardElevation="12dp"
@@ -197,7 +198,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.5"
-        tools:visibility="gone">
+        tools:visibility="visible">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -210,7 +211,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Filtrar notas"
+                android:text="@string/filter_title"
                 android:textColor="#2C353D"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -220,7 +221,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="Ordenar por"
+                android:text="@string/filter_sort_by"
                 android:textColor="#5E6A75"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -237,7 +238,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="38dp"
                     android:checked="true"
-                    android:text="Última edición"
+                    android:text="@string/sort_last_edit"
                     android:textColor="#2C353D"
                     android:textSize="13sp"
                     app:buttonTint="#1176A8" />
@@ -246,7 +247,7 @@
                     android:id="@+id/rbRecientesPrimero"
                     android:layout_width="match_parent"
                     android:layout_height="38dp"
-                    android:text="Fecha de la nota · recientes primero"
+                    android:text="@string/sort_date_desc"
                     android:textColor="#2C353D"
                     android:textSize="13sp"
                     app:buttonTint="#1176A8" />
@@ -255,7 +256,7 @@
                     android:id="@+id/rbAntiguasPrimero"
                     android:layout_width="match_parent"
                     android:layout_height="38dp"
-                    android:text="Fecha de la nota · antiguas primero"
+                    android:text="@string/sort_date_asc"
                     android:textColor="#2C353D"
                     android:textSize="13sp"
                     app:buttonTint="#1176A8" />
@@ -266,7 +267,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Día"
+                android:text="@string/filter_day"
                 android:textColor="#5E6A75"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -294,7 +295,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Mostrar solo notas de"
+                        android:text="@string/filter_only_notes_of"
                         android:textColor="#7D8892"
                         android:textSize="11sp" />
 
@@ -303,7 +304,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Cualquier día"
+                        android:text="@string/filter_any_day"
                         android:textColor="#2C353D"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -314,7 +315,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="Rutina"
+                android:text="@string/filter_routine"
                 android:textColor="#5E6A75"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -332,7 +333,7 @@
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Todas"
+                    android:text="@string/filter_all"
                     android:textColor="#2C353D"
                     android:textSize="12sp"
                     app:chipBackgroundColor="#FFFFFF"
@@ -344,7 +345,7 @@
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sin rutina"
+                    android:text="@string/filter_no_routine"
                     android:textColor="#2C353D"
                     android:textSize="12sp"
                     app:chipBackgroundColor="#FFFFFF"
@@ -406,7 +407,7 @@
                     android:layout_weight="1"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
-                    android:text="Limpiar"
+                    android:text="@string/action_clear"
                     android:textAllCaps="false"
                     android:textColor="#1176A8"
                     android:textSize="14sp"
@@ -425,7 +426,7 @@
                     android:backgroundTint="#1176A8"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
-                    android:text="Aplicar"
+                    android:text="@string/action_apply"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp"
