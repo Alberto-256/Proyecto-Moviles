@@ -17,4 +17,6 @@
     <color name="routine_orange">#E08A2E</color>
     <color name="routine_green">#2E9E6B</color>
     <color name="routine_pink">#B83C8C</color>
+    <color name="overlay">#2C353D</color>
+
 </resources>

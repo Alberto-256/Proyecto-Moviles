@@ -51,7 +51,6 @@
     <string name="calendar_date">25</string>
 
 
-
     <!-- Formularios -->
     <string name="field_title">Título</string>
     <string name="field_content">Contenido</string>
@@ -131,4 +130,11 @@
     <string name="rate_comment_hint">Cuéntanos qué mejorarías</string>
     <string name="rate_action">Enviar calificación</string>
     <string name="exit_bnt_desc">Boton de salir</string>
+    <string name="user_name">Alex Torres</string>
+    <string name="contact">Contacto</string>
+    <string name="rate_app">Calificar la app</string>
+    <string name="close_sesion">Cerrar sesión</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
 </resources>

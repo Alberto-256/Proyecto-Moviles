@@ -424,7 +424,8 @@
                 android:textColor="#1176A8"
                 android:textSize="13sp"
                 android:textStyle="bold"
-                android:visibility="gone" />
+                android:visibility="visible"
+                tools:visibility="visible" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
