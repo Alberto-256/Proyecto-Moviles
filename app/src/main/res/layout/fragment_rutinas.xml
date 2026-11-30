@@ -5,14 +5,47 @@
     android:layout_height="match_parent"
     android:background="@color/background">
 
-    <TextView
-        style="@style/TextAppearance.App.Headline"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/nav_routines"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical"
+        android:padding="24dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            style="@style/TextAppearance.App.Headline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="@string/nav_routines" />
+
+        <TextView
+            android:id="@+id/btnMisRutinas"
+            style="@style/Widget.App.MenuItem"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="@string/routines_mine" />
+
+        <TextView
+            android:id="@+id/btnCompartidas"
+            style="@style/Widget.App.MenuItem"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="@string/routines_shared" />
+
+        <TextView
+            android:id="@+id/btnUnirme"
+            style="@style/Widget.App.MenuItem"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="@string/routines_join" />
+
+        <TextView
+            android:id="@+id/btnCrear"
+            style="@style/Widget.App.MenuItem"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="@string/routines_create" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,5 +1,6 @@
 package com.example.calendario
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
@@ -9,6 +10,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 
 class HomeActivity : AppCompatActivity() {
+
+    companion object {
+        const val EXTRA_DESTINO = "destino"
+    }
 
     private lateinit var navCalendario: View
     private lateinit var navRutinas: View
@@ -38,8 +43,19 @@ class HomeActivity : AppCompatActivity() {
         navNotas.setOnClickListener { mostrar("notas") }
         navMas.setOnClickListener { mostrar("mas") }
 
-        if (savedInstanceState == null) {
+        val destinoExtra = intent?.getStringExtra(EXTRA_DESTINO)
+        if (destinoExtra != null) {
+            mostrar(destinoExtra)
+        } else if (savedInstanceState == null) {
             mostrar("calendario")
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        intent.getStringExtra(EXTRA_DESTINO)?.let { destino ->
+            mostrar(destino)
         }
     }
 

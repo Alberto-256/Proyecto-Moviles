@@ -74,6 +74,23 @@
     <style name="Widget.App.Button.Text.Secondary">
         <item name="android:textColor">@color/text_secondary</item>
     </style>
+    <style name="Widget.App.Button.Outlined.Day">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:insetLeft">2dp</item>
+        <item name="android:insetRight">2dp</item>
+        <item name="android:insetTop">9dp</item>
+        <item name="android:insetBottom">9dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="backgroundTint">@color/chip_bg</item>
+        <item name="strokeColor">@color/chip_stroke</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="cornerRadius">15dp</item>
+    </style>
     <!-- Botón tipo píldora -->
     <style name="Widget.App.Button.Pill" parent="Widget.Material3.Button.UnelevatedButton">
         <item name="backgroundTint">@color/surface</item>
@@ -163,5 +180,29 @@
         <item name="android:button">@null</item>
         <item name="android:background">@drawable/shape_dot</item>
         <item name="android:foreground">@drawable/fg_color_selected</item>
+    </style>
+    <style name="Widget.App.MenuItem" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.App.Title</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawableEnd">@drawable/ic_chevron_right</item>
+        <item name="android:paddingHorizontal">@dimen/space_m</item>
+        <item name="android:paddingVertical">20dp</item>
+    </style>
+    <style name="Widget.App.TimeField" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.App.Body</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:paddingVertical">14dp</item>
     </style>
 </resources>

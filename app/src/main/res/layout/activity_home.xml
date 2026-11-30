@@ -15,7 +15,9 @@
         app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:name="com.example.calendario.CalendarFragment"
+        tools:layout="@layout/fragment_calendario" />
 
     <FrameLayout
         android:id="@+id/bottomNavContainer"

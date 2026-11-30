@@ -36,6 +36,19 @@
             android:name=".HomeActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".CrearRutinaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MisRutinasActivity" />
+
+        <activity
+            android:name=".DetalleRutinaActivity" />
+
+        <activity
+            android:name=".UnirmeCodigoActivity" />
+
     </application>
 
 </manifest>

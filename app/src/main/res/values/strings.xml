@@ -122,6 +122,25 @@
     <string name="error_password_short">Mínimo 8 caracteres, con letras y números.</string>
     <string name="error_email_taken">Este correo ya está registrado.</string>
 
+    <!-- Rutinas -->
+    <string name="routines_mine">Mis rutinas</string>
+    <string name="routines_shared">Compartidas conmigo</string>
+    <string name="routines_join">Unirme con código</string>
+    <string name="routines_create">Crear rutina</string>
+
+    <!-- Crear rutina -->
+    <string name="cd_back">Volver</string>
+    <string name="routine_color">Color</string>
+    <string name="routine_days">Días de repetición</string>
+    <string name="time_to">a</string>
+    <string name="day_mon">L</string>
+    <string name="day_tue">M</string>
+    <string name="day_wed">M</string>
+    <string name="day_thu">J</string>
+    <string name="day_fri">V</string>
+    <string name="day_sat">S</string>
+    <string name="day_sun">D</string>
+
     <!-- Más -->
     <string name="type_comment">Comentario</string>
     <string name="type_report">Reporte</string>

@@ -1,0 +1,586 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".CrearRutinaActivity">
+
+    <ScrollView
+        android:id="@+id/scrollRutina"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="12dp"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toTopOf="@id/btnCrearRutina"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- Encabezado: volver + título -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnBackRutina"
+                    style="@style/Widget.App.IconButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="-12dp"
+                    android:contentDescription="@string/cd_back"
+                    android:rotation="180"
+                    android:src="@drawable/ic_chevron_right" />
+
+                <TextView
+                    android:id="@+id/tvTituloRutina"
+                    style="@style/TextAppearance.App.Headline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:text="@string/routines_create"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Nombre -->
+            <EditText
+                android:id="@+id/etNombreRutina"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:hint="@string/field_name"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:maxLines="1"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp"
+                android:textAppearance="@style/TextAppearance.App.Body" />
+
+            <!-- Espacio reservado bajo Nombre para mensaje de error -->
+            <TextView
+                android:id="@+id/tvErrorRutina"
+                style="@style/TextAppearance.App.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:maxLines="1"
+                android:textColor="@color/danger"
+                android:visibility="invisible"
+                tools:text="Escribe un nombre."
+                tools:visibility="visible" />
+
+            <!-- Color -->
+            <TextView
+                style="@style/Widget.App.Section"
+                android:layout_marginTop="6dp"
+                android:text="@string/routine_color" />
+
+            <RadioGroup
+                android:id="@+id/rgColor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbColor1"
+                    style="@style/Widget.App.ColorOption"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/routine_orange"
+                    android:checked="true"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:padding="8dp"
+                    android:tag="#E08A2E" />
+
+                <RadioButton
+                    android:id="@+id/rbColor2"
+                    style="@style/Widget.App.ColorOption"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/routine_purple"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:padding="8dp"
+                    android:tag="#6B57D2" />
+
+                <RadioButton
+                    android:id="@+id/rbColor3"
+                    style="@style/Widget.App.ColorOption"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/routine_green"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:padding="8dp"
+                    android:tag="#2E9E6B" />
+
+                <RadioButton
+                    android:id="@+id/rbColor4"
+                    style="@style/Widget.App.ColorOption"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/routine_pink"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:padding="8dp"
+                    android:tag="#B83C8C" />
+
+                <RadioButton
+                    android:id="@+id/rbColor5"
+                    style="@style/Widget.App.ColorOption"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/routine_blue"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:padding="8dp"
+                    android:tag="#137AAE" />
+            </RadioGroup>
+
+            <!-- Días y horarios -->
+            <TextView
+                style="@style/Widget.App.Section"
+                android:layout_marginTop="12dp"
+                android:text="@string/routine_days" />
+
+            <!-- Lunes -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbLunes"
+                    style="@style/TextAppearance.App.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:text="Lunes" />
+
+                <LinearLayout
+                    android:id="@+id/llHorasLunes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.35"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvInicioLunes"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+
+                    <TextView
+                        style="@style/TextAppearance.App.Body"
+                        android:layout_width="16dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="-"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvFinLunes"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Martes -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbMartes"
+                    style="@style/TextAppearance.App.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:text="Martes" />
+
+                <LinearLayout
+                    android:id="@+id/llHorasMartes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.35"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvInicioMartes"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+
+                    <TextView
+                        style="@style/TextAppearance.App.Body"
+                        android:layout_width="16dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="-"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvFinMartes"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Miércoles -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbMiercoles"
+                    style="@style/TextAppearance.App.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:text="Miércoles" />
+
+                <LinearLayout
+                    android:id="@+id/llHorasMiercoles"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.35"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvInicioMiercoles"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+
+                    <TextView
+                        style="@style/TextAppearance.App.Body"
+                        android:layout_width="16dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="-"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvFinMiercoles"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Jueves -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbJueves"
+                    style="@style/TextAppearance.App.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:text="Jueves" />
+
+                <LinearLayout
+                    android:id="@+id/llHorasJueves"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.35"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvInicioJueves"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+
+                    <TextView
+                        style="@style/TextAppearance.App.Body"
+                        android:layout_width="16dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="-"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvFinJueves"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Viernes -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbViernes"
+                    style="@style/TextAppearance.App.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:text="Viernes" />
+
+                <LinearLayout
+                    android:id="@+id/llHorasViernes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.35"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvInicioViernes"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+
+                    <TextView
+                        style="@style/TextAppearance.App.Body"
+                        android:layout_width="16dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="-"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvFinViernes"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Sábado -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbSabado"
+                    style="@style/TextAppearance.App.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:text="Sábado" />
+
+                <LinearLayout
+                    android:id="@+id/llHorasSabado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.35"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvInicioSabado"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+
+                    <TextView
+                        style="@style/TextAppearance.App.Body"
+                        android:layout_width="16dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="-"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvFinSabado"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Domingo -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbDomingo"
+                    style="@style/TextAppearance.App.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:paddingStart="6dp"
+                    android:text="Domingo" />
+
+                <LinearLayout
+                    android:id="@+id/llHorasDomingo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.35"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvInicioDomingo"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+
+                    <TextView
+                        style="@style/TextAppearance.App.Body"
+                        android:layout_width="16dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="-"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvFinDomingo"
+                        style="@style/Widget.App.TimeField"
+                        android:layout_width="66dp"
+                        android:enabled="false"
+                        android:gravity="center"
+                        android:hint="--:--"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Mensaje de error de días y horarios -->
+            <TextView
+                android:id="@+id/tvErrorHorarios"
+                style="@style/TextAppearance.App.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"
+                android:maxLines="2"
+                android:textColor="@color/danger"
+                android:visibility="invisible"
+                tools:text="Selecciona al menos un día y su horario."
+                tools:visibility="visible" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnCrearRutina"
+        style="@style/Widget.App.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/action_save"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
