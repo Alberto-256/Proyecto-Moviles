@@ -22,7 +22,7 @@
         android:paddingHorizontal="16dp"
         android:paddingVertical="14dp">
 
-        <!-- Punto indicador de rutina -->
+
         <View
             android:id="@+id/vColorRutinaNota"
             android:layout_width="8dp"
@@ -30,7 +30,7 @@
             android:layout_marginEnd="14dp"
             android:background="#6C5CE7" />
 
-        <!-- Título y metadatos (fecha · rutina) -->
+
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"

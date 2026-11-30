@@ -10,13 +10,13 @@
     android:gravity="center"
     android:orientation="vertical">
 
-    <!-- Contenedor circular para el número del día -->
+
     <FrameLayout
         android:id="@+id/flCirculoDia"
         android:layout_width="36dp"
         android:layout_height="36dp">
 
-        <!-- Fondo circular (puedes cambiar su color o visibilidad desde el Adapter) -->
+
         <View
             android:id="@+id/vFondoDia"
             android:layout_width="match_parent"
@@ -36,7 +36,7 @@
             tools:text="@string/calendar_date" />
     </FrameLayout>
 
-    <!-- Punto indicador de eventos/notas -->
+
     <View
         android:id="@+id/vPuntoIndicador"
         android:layout_width="5dp"
