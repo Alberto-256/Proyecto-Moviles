@@ -48,6 +48,8 @@
     <string name="weekday_fri">V</string>
     <string name="weekday_sat">S</string>
     <string name="section_date">Miércoles 25 de noviembre</string>
+    <string name="calendar_date">25</string>
+
 
 
     <!-- Formularios -->

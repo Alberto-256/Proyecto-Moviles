@@ -71,30 +71,104 @@
             app:strokeWidth="1dp" />
     </LinearLayout>
 
-    <!-- DÍAS DE LA SEMANA (D L M M J V S) -->
+
     <LinearLayout
         android:id="@+id/rowDiasSemana"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerMes">
 
-        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_sun" android:textColor="#7D8892" android:textStyle="bold" />
-        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_mon" android:textColor="#7D8892" android:textStyle="bold" />
-        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_tue" android:textColor="#7D8892" android:textStyle="bold" />
-        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_wed" android:textColor="#7D8892" android:textStyle="bold" />
-        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_thu" android:textColor="#7D8892" android:textStyle="bold" />
-        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_fri" android:textColor="#7D8892" android:textStyle="bold" />
-        <TextView style="@style/TextAppearance.AppCompat.Caption" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="@string/weekday_sat" android:textColor="#7D8892" android:textStyle="bold" />
+        <TextView
+            style="@style/TextAppearance.AppCompat.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/weekday_sun"
+            android:textColor="#7D8892"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/TextAppearance.AppCompat.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/weekday_mon"
+            android:textColor="#7D8892"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/TextAppearance.AppCompat.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/weekday_tue"
+            android:textColor="#7D8892"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/TextAppearance.AppCompat.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/weekday_wed"
+            android:textColor="#7D8892"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/TextAppearance.AppCompat.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/weekday_thu"
+            android:textColor="#7D8892"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/TextAppearance.AppCompat.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/weekday_fri"
+            android:textColor="#7D8892"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/TextAppearance.AppCompat.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/weekday_sat"
+            android:textColor="#7D8892"
+            android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- CUADRÍCULA DEL CALENDARIO -->
-
-    <!-- PANTALLA / CAPA GRIS OSCURA (se muestra al abrir el menú del botón +) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvDiasCalendario"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="90dp"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/rowDiasSemana"
+        app:spanCount="7"
+        tools:listitem="@layout/item_dia_calendario" />
 
     <View
         android:id="@+id/overlayOscuro"
@@ -111,7 +185,7 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:visibility="gone" />
 
-    <!-- MENSAJES / OPCIONES FLOTANTES AL PULSAR "+" ("Nueva nota" / "Nuevo recordatorio") -->
+
     <LinearLayout
         android:id="@+id/menuAccionesFab"
         android:layout_width="wrap_content"
@@ -125,7 +199,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:visibility="gone">
 
-        <!-- Tarjeta: Nueva nota -->
+        <!-- Tarjeta Nueva nota -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardNuevaNota"
             android:layout_width="match_parent"
@@ -162,7 +236,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Tarjeta: Nuevo recordatorio -->
+        <!-- Tarjeta Nuevo recordatorio -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardNuevoRecordatorio"
             android:layout_width="wrap_content"
@@ -199,7 +273,7 @@
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
-    <!-- BOTÓN AZUL FIJO "+" (cambia a "x" cuando está abierto) -->
+    <!-- BOTÓN AZUL FIJO +  -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAgregar"
         android:layout_width="wrap_content"
@@ -214,7 +288,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:tint="#FFFFFF" />
 
-    <!-- PANEL SUPERIOR / INFERIOR DEL DÍA SELECCIONADO (ej. "Miércoles 25 de noviembre" / "Martes 24 de noviembre") -->
+    <!-- "Miércoles 25 de noviembre" / "Martes 24 de noviembre" -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/panelDetalleDia"
         android:layout_width="0dp"

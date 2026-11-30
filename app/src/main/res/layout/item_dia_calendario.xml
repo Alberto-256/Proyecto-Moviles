@@ -21,8 +21,9 @@
             android:id="@+id/vFondoDia"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:visibility="invisible"
-            tools:visibility="invisible" />
+            android:background="@drawable/bg_border_blue"
+            android:visibility="visible"
+            tools:visibility="visible" />
 
         <TextView
             android:id="@+id/tvNumeroDia"
@@ -32,7 +33,7 @@
             android:textColor="#2C353D"
             android:textSize="14sp"
             android:textStyle="normal"
-            tools:text="25" />
+            tools:text="@string/calendar_date" />
     </FrameLayout>
 
     <!-- Punto indicador de eventos/notas -->
@@ -42,7 +43,7 @@
         android:layout_height="5dp"
         android:layout_marginTop="2dp"
         android:background="#1176A8"
-        android:visibility="invisible"
+        android:visibility="visible"
         tools:visibility="visible" />
 
 </LinearLayout>
