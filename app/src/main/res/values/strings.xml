@@ -130,4 +130,5 @@
     <string name="rate_question">¿Qué te parece App?</string>
     <string name="rate_comment_hint">Cuéntanos qué mejorarías</string>
     <string name="rate_action">Enviar calificación</string>
+    <string name="exit_bnt_desc">Boton de salir</string>
 </resources>

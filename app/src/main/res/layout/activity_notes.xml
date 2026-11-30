@@ -127,11 +127,12 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_marginStart="6dp"
+                android:contentDescription="@string/exit_bnt_desc"
                 android:paddingHorizontal="2dp"
-                android:src=""
                 android:textColor="#1176A8"
                 android:textSize="14sp"
                 android:textStyle="bold"
+
                 app:srcCompat="@android:drawable/ic_menu_close_clear_cancel" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
@@ -177,12 +178,12 @@
         android:clickable="true"
         android:elevation="7dp"
         android:focusable="true"
-        android:visibility="visible"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
 
     <com.google.android.material.card.MaterialCardView

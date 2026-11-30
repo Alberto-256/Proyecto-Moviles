@@ -29,6 +29,7 @@
 
             <EditText
                 android:id="@+id/etNombre"
+                android:autofillHints="name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_field"
@@ -53,6 +54,7 @@
 
             <EditText
                 android:id="@+id/etCorreo"
+                android:autofillHints="emailAddress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -78,6 +80,7 @@
 
             <EditText
                 android:id="@+id/etPassword"
+                android:autofillHints="password"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
