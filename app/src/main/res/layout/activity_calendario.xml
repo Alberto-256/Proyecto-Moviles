@@ -80,9 +80,11 @@
         android:paddingHorizontal="12dp"
         android:paddingTop="015dp"
         android:paddingBottom="10dp"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/headerMes">
+        app:layout_constraintTop_toBottomOf="@id/headerMes"
+        tools:visibility="gone">
 
         <TextView
             style="@style/TextAppearance.AppCompat.Caption"
@@ -162,13 +164,33 @@
         android:clipToPadding="false"
         android:paddingHorizontal="12dp"
         android:paddingBottom="90dp"
+        android:visibility="gone"
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
         app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/rowDiasSemana"
         app:spanCount="7"
-        tools:listitem="@layout/item_dia_calendario" />
+        tools:listitem="@layout/item_dia_calendario"
+        tools:visibility="gone" />
+
+    <CalendarView
+        android:id="@+id/calendarView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#F7F9FA"
+        android:dateTextAppearance="@style/TextAppearance.AppCompat.Body1"
+        android:firstDayOfWeek="1"
+        android:focusedMonthDateColor="#2C353D"
+        android:selectedWeekBackgroundColor="@android:color/transparent"
+        android:showWeekNumber="false"
+        android:unfocusedMonthDateColor="#B0B8C1"
+        android:weekDayTextAppearance="@style/TextAppearance.AppCompat.Caption"
+        android:weekSeparatorLineColor="#EDF2F7"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerMes" />
 
     <View
         android:id="@+id/overlayOscuro"
