@@ -80,21 +80,7 @@
             android:visibility="invisible"
             tools:visibility="visible" />
 
-        <!-- No aparece en el diseño del login; sigue aquí por si el código lo usa -->
-        <EditText
-            android:id="@+id/etPasswordConfirm"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_field"
-            android:ems="10"
-            android:inputType="textPassword"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="14dp"
-            android:textAppearance="@style/TextAppearance.App.Body"
-            android:visibility="gone" />
-
-        <!-- Espacio fijo para el banner de error: siempre ocupa 40dp -->
+        <!-- Espacio fijo para el banner de error -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="40dp">

@@ -101,7 +101,7 @@
                 android:visibility="invisible"
                 tools:visibility="visible" />
 
-            <!-- Espacio fijo para el banner de error: siempre ocupa 40dp -->
+            <!-- Espacio fijo para el banner de error -->
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="40dp">
