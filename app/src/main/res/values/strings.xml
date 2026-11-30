@@ -106,7 +106,6 @@
     <string name="login_subtitle">Entra para ver tu agenda y tus rutinas.</string>
     <string name="login_action">Entrar</string>
     <string name="login_no_account">¿No tienes cuenta? Crear cuenta</string>
-    <string name="login_email_err">Correo o contraseña incorrectos.</string>
     <string name="login_error_general">Correo o contraseña incorrectos.</string>
     <string name="error_password_empty">Escribe tu contraseña.</string>
     <string name="error_email_empty">Escribe tu correo.</string>
