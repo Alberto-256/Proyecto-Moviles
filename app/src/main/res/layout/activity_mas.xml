@@ -15,12 +15,12 @@
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
         android:paddingTop="18dp"
-        android:visibility="gone"
+        android:visibility="visible"
         app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="gone">
+        tools:visibility="visible">
 
         <TextView
             android:layout_width="match_parent"
@@ -54,7 +54,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="42dp"
                     android:layout_height="42dp"
-                    app:cardBackgroundColor="#1176A8"
+                    app:cardBackgroundColor="@color/primary"
                     app:cardCornerRadius="21dp"
                     app:cardElevation="0dp">
 
@@ -437,12 +437,12 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         android:scrollbars="none"
-        android:visibility="visible"
+        android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="visible">
+        tools:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
