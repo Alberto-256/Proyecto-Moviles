@@ -1,261 +1,137 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F9FA"
-    android:padding="24dp"
-    tools:context=".MainActivity">
+    android:background="@color/background"
+    tools:context=".LoginActivity">
 
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:scrollbars="none">
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvTitulo"
+            style="@style/TextAppearance.App.Headline"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="vertical"
-            android:paddingVertical="16dp">
+            android:text="@string/login_title" />
 
-            <!-- Título principal -->
+        <TextView
+            android:id="@+id/tvSubtitulo"
+            style="@style/TextAppearance.App.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="48dp"
+            android:text="@string/login_subtitle"
+            android:textColor="@color/text_secondary" />
+
+        <EditText
+            android:id="@+id/etCorreo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_field"
+            android:ems="10"
+            android:hint="@string/field_email"
+            android:inputType="textEmailAddress"
+            android:maxLines="1"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:textAppearance="@style/TextAppearance.App.Body" />
+
+        <TextView
+            android:id="@+id/tvmsgERRCorreo"
+            style="@style/TextAppearance.App.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/error_email_invalid"
+            android:textColor="@color/danger"
+            android:visibility="invisible"
+            tools:visibility="visible" />
+
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_field"
+            android:ems="10"
+            android:hint="@string/field_password"
+            android:inputType="textPassword"
+            android:maxLines="1"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:textAppearance="@style/TextAppearance.App.Body" />
+
+        <TextView
+            android:id="@+id/tvmsgERRPassword"
+            style="@style/TextAppearance.App.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/error_password_empty"
+            android:textColor="@color/danger"
+            android:visibility="invisible"
+            tools:visibility="visible" />
+
+        <!-- No aparece en el diseño del login; sigue aquí por si el código lo usa -->
+        <EditText
+            android:id="@+id/etPasswordConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_field"
+            android:ems="10"
+            android:inputType="textPassword"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:textAppearance="@style/TextAppearance.App.Body"
+            android:visibility="gone" />
+
+        <!-- Espacio fijo para el banner de error: siempre ocupa 40dp -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp">
+
             <TextView
-                android:id="@+id/tvTitulo"
+                android:id="@+id/tvMensaje"
+                style="@style/TextAppearance.App.Body"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/login_title"
-                android:textColor="@color/text_primary"
-                android:textSize="28sp"
-                android:textStyle="bold" />
-
-            <!-- Subtítulo -->
-            <TextView
-                android:id="@+id/tvSubtitulo"
-                style="@style/TextAppearance.App.Caption"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="20dp"
-                android:text="@string/login_subtitle"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp" />
-
-            <!-- Banner de error general (visible solo cuando hay error de credenciales) -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardErrorGeneral"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
-                android:visibility="gone"
-                app:cardBackgroundColor="#FDECEC"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="0dp"
-                app:strokeColor="#C0392B"
-                app:strokeWidth="1dp"
-                tools:visibility="visible">
-
-                <TextView
-                    android:id="@+id/tvMensaje"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_error_container"
-                    android:gravity="center"
-                    android:padding="14dp"
-                    android:text="@string/login_email_err"
-                    android:textColor="#C0392B"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:visibility="visible" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Campo: Nombre (Para modo Crear cuenta; cambia visibility a "visible" desde Kotlin/Java) -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilNombre"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:hint="Nombre"
-                android:visibility="gone"
-                app:boxBackgroundColor="#FFFFFF"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="#E2E8F0"
-                app:boxStrokeWidth="1dp"
-                app:boxStrokeWidthFocused="1.5dp"
-                app:expandedHintEnabled="false"
-                app:hintTextColor="#7D8892"
-                tools:visibility="visible">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etNombre"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_field"
-                    android:hint="@string/field_name"
-                    android:inputType="textPersonName"
-                    android:padding="@dimen/space_m"
-
-                    android:textColor="#2C353D"
-                    android:textSize="15sp"
-                    android:visibility="gone" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Campo: Correo -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilCorreo"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/field_email"
-                app:boxBackgroundColor="#FFFFFF"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="#E2E8F0"
-                app:boxStrokeErrorColor="#C0392B"
-                app:boxStrokeWidth="1dp"
-                app:boxStrokeWidthFocused="1.5dp"
-                app:expandedHintEnabled="false"
-                app:hintTextColor="#7D8892">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etCorreo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_field"
-                    android:hint="@string/field_email"
-                    android:inputType="textEmailAddress"
-                    android:padding="@dimen/space_m"
-                    android:textColor="#2C353D"
-                    android:textSize="15sp" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Mensaje de error de Correo -->
-            <TextView
-                android:id="@+id/tvmsgERRCorreo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Formato de correo no válido."
-                android:textColor="#C0392B"
-                android:textSize="12sp"
-                android:visibility="gone" />
-
-            <!-- Campo: Contraseña -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilPassword"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="Contraseña"
-                app:boxBackgroundColor="#FFFFFF"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="#E2E8F0"
-                app:boxStrokeErrorColor="#C0392B"
-                app:boxStrokeWidth="1dp"
-                app:boxStrokeWidthFocused="1.5dp"
-                app:expandedHintEnabled="false"
-                app:hintTextColor="#7D8892">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_field"
-                    android:hint="@string/field_password"
-                    android:inputType="textPassword"
-                    android:padding="@dimen/space_m"
-                    android:textColor="#2C353D"
-                    android:textSize="15sp" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Mensaje de error de Contraseña -->
-            <TextView
-                android:id="@+id/tvmsgERRPassword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Escribe tu contraseña."
-                android:textColor="#C0392B"
-                android:textSize="12sp"
-                android:visibility="gone" />
-
-            <!-- Campo opcional: Confirmar contraseña (oculto según diseño) -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilPasswordConfirm"
-                style="@style/Widget.App.TextField"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="Confirmar contraseña"
-                android:visibility="visible"
-                app:boxBackgroundColor="#FFFFFF"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="#E2E8F0"
-                app:boxStrokeWidth="1dp"
-                app:expandedHintEnabled="false"
-                app:hintTextColor="#7D8892">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPasswordConfirm"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_input_border"
-                    android:hint="@string/field_password"
-                    android:inputType="textPassword"
-                    android:padding="@dimen/space_m"
-                    android:textColor="#2C353D"
-                    android:textSize="15sp"
-                    android:visibility="gone" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Botón principal (Entrar / Crear cuenta) -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnEntrar"
-                style="@style/Widget.App.Button.Pill"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="24dp"
-                android:background="@drawable/bg_button_primary"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="@string/login_action"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
+                android:layout_height="32dp"
+                android:layout_gravity="center_vertical"
+                android:background="@drawable/bg_error_container"
+                android:gravity="center"
+                android:text="@string/login_error_general"
+                android:textColor="@color/danger"
                 android:textStyle="bold"
-                app:cornerRadius="28dp"
-                app:elevation="0dp" />
+                android:visibility="invisible"
+                tools:visibility="visible" />
+        </FrameLayout>
 
-            <!-- Enlace para alternar entre Iniciar sesión y Crear cuenta -->
-            <TextView
-                android:id="@+id/tvCambiarModo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="20dp"
-                android:padding="8dp"
-                android:text="@string/login_no_account"
-                android:textColor="#1176A8"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+        <Button
+            android:id="@+id/btnEntrar"
+            style="@style/Widget.App.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:onClick="entrar"
+            android:text="@string/login_action" />
 
-        </LinearLayout>
-    </ScrollView>
+        <Button
+            android:id="@+id/btnCrearCuenta"
+            style="@style/Widget.App.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:onClick="irRegistro"
+            android:text="@string/login_no_account" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
